@@ -25,6 +25,8 @@ addLayer("c", {
     gainMult() {
         mult = new Decimal(1)
         mult = mult.mul(buyableEffect("c",12))
+        const pillar = player.e.equippedArtifacts.pillar
+        if (Artifact.hasEffect(pillar, 7)) mult = mult.mul(Artifact.getEffect(pillar, 9))
         return mult
     },
     gainExp() {
@@ -331,6 +333,12 @@ addLayer("c", {
             done() { return player.c.points.gte("1e2310") },
             unlocked() { return player.t.unlocked },
         },
+        8: {
+            requirementDescription() {return `${format("1e25500")} chips`},
+            effectDescription: "Unlock 3 new semiconduction buyables and transistor tile light-ups can stack.",
+            done() { return player.c.points.gte("1e25500") },
+            unlocked() { return player.e.unlocked },
+        },
     },
     clickables: {
         11: {display: `<h2>-</h2>`,onClick() {player.c.clickRadius--},canClick() {return player.c.clickRadius > 1},style() {return {"width": "75px", "min-height": "75px"}},},
@@ -473,6 +481,7 @@ addLayer("tr", {
         let gen = player.tr.points
         gen = gen.mul(buyableEffect("tr",11))
         gen = gen.mul(buyableEffect("tr",21))
+        gen = gen.mul(buyableEffect("tr",32))
         return gen
     },
     transistorsEffect() {
@@ -490,7 +499,7 @@ addLayer("tr", {
             if (player.tr.timer <= 0) {
                 player.tr.timer = buyableEffect("tr",13)
                 let selected = layers.tr.numberToGridID((Math.random() * 25) + 1)
-                if (player.tr.grid[selected] == 0) player.tr.grid[selected] = 1
+                if (player.tr.grid[selected] == 0 || (hasMilestone("c", 8) && player.tr.grid[selected] < 1000)) player.tr.grid[selected]++
             }
             player.tr.semiconduction = player.tr.semiconduction.add(layers.tr.semiconductionGen().mul(diff))
         }
@@ -565,10 +574,52 @@ addLayer("tr", {
             },
             effect() {return Decimal.pow(10, getBuyableAmount(this.layer, this.id))},
         },
+        31: {
+            title: "<h3>NOT Gate</h3>",
+            cost(x) { return new Decimal(1e36).mul(Decimal.pow(1000, x)).mul(Decimal.pow(3, x.pow(2))) },
+            display() { return `<span style="font-size:12px;">Multiply transistors per tile click by light-ups on a single tile.<br>Times Bought: ${formatWhole(getBuyableAmount(this.layer, this.id))}<br>Cost: ${format(this.cost())} semiconduction<br>Effect: ^${format(this.effect())} light-ups effect</span>` },
+            canAfford() { return player[this.layer].semiconduction.gte(this.cost()) },
+            buy() {
+                player[this.layer].semiconduction = player[this.layer].semiconduction.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect() {return Decimal.add(1, getBuyableAmount(this.layer, this.id))},
+            unlocked() {return hasMilestone("c", 8)},
+        },
+        32: {
+            title: "<h3>Flip-Flop</h3>",
+            cost(x) { return new Decimal(1e37).mul(Decimal.pow(1000, x)).mul(Decimal.pow(1.5, x.pow(2))) },
+            display() { return `<span style="font-size:12px;">Multiply semiconduction generation based on essence.<br>Times Bought: ${formatWhole(getBuyableAmount(this.layer, this.id))}<br>Cost: ${format(this.cost())} semiconduction<br>Mult Per Purchase: ${format(this.essenceEffect())}x<br>Effect: ${format(this.effect())}x semiconduction/second</span>` },
+            canAfford() { return player[this.layer].semiconduction.gte(this.cost()) },
+            buy() {
+                player[this.layer].semiconduction = player[this.layer].semiconduction.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            essenceEffect() {return player.e.points.add(1).log10().add(1).ln().add(1)},
+            effect() {return Decimal.pow(this.essenceEffect(), getBuyableAmount(this.layer, this.id))},
+            unlocked() {return hasMilestone("c", 8)},
+        },
+        33: {
+            title: "<h3>Integrated Circuit</h3>",
+            cost(x) { return new Decimal(1e40).mul(Decimal.pow(1000, x)).mul(Decimal.pow(1.5, x.pow(2))) },
+            display() { return `<span style="font-size:12px;">Increase remnant gain by +50%, additive, and multiply essence generation by 10x.<br>Times Bought: ${formatWhole(getBuyableAmount(this.layer, this.id))}<br>Cost: ${format(this.cost())} semiconduction<br>Effect: +${format(this.effect())}% remnants, ${format(this.effect2())}x essence</span>` },
+            canAfford() { return player[this.layer].semiconduction.gte(this.cost()) },
+            buy() {
+                player[this.layer].semiconduction = player[this.layer].semiconduction.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect() {return getBuyableAmount(this.layer, this.id).mul(50)},
+            effect2() {return Decimal.pow(10, getBuyableAmount(this.layer, this.id))},
+            unlocked() {return hasMilestone("c", 8)},
+        },
+        // Integrated Circuit: +50% remnants, additive, and 10x essence
     },
     grid: {
         rows: 5,
         cols: 5,
+        getDisplay(data) {
+            if (hasMilestone("c", 8) && data > 0) return data
+        },
         getStartData(id) {
             return 0
         },
@@ -579,9 +630,9 @@ addLayer("tr", {
             return true
         },
         onClick(data, id) {
-            if (data == 1) {
+            if (data > 0) {
+                player.tr.points = player.tr.points.add(layers.tr.generation().mul(Decimal.pow(data, buyableEffect("tr", 31))))
                 player[this.layer].grid[id] = 0
-                player.tr.points = player.tr.points.add(layers.tr.generation())
             }
             if (data < 0) {
                 data == 0
@@ -591,6 +642,7 @@ addLayer("tr", {
             const style = {}
             style["width"] = "70px"
             style["max-height"] = "70px"
+            style["font-size"] = "14px"
             if (data == 0) style["background-color"] = "#2c1128"
             return style
         }

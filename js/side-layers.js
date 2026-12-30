@@ -40,6 +40,13 @@ addLayer("ach", {
             style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#ff56f7"; return style},
             unlocked() {return player.t.unlocked},
         },
+        14: {
+            name: "Terminal velocity",
+            done() {return player.m.multiplier[6].gte(100000)},
+            tooltip() {return `Reach 100,000 Tier 6 Matter Multipliers.`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#ff56f7"; return style},
+            unlocked() {return player.e.unlocked},
+        },
         21: {
             name: "Skynet",
             done() {return player.f.singularities.gte(1e9)},
@@ -59,6 +66,13 @@ addLayer("ach", {
             tooltip() {return `Store ${format(1e150)} singularities.`},
             style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#6cc9fe"; return style},
             unlocked() {return player.t.unlocked},
+        },
+        24: {
+            name: "The Great Flood",
+            done() {return player.f.points.gte("1e25000")},
+            tooltip() {return `Reach ${format("1e25000")} fluid.`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#6cc9fe"; return style},
+            unlocked() {return player.e.unlocked},
         },
         31: {
             name: "Conway's weeds",
@@ -81,6 +95,20 @@ addLayer("ach", {
             style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#8c51d8"; return style},
             unlocked() {return player.t.unlocked},
         },
+        34: {
+            name: "Extensive call stack",
+            done() {
+                for (let i = 1; i <= 25; i++) {
+                    if (player.tr.grid[layers.tr.numberToGridID(i)] >= 30) {
+                        return true
+                    }
+                }
+                return false
+            },
+            tooltip() {return `Reach 30 light-ups on a single transistor tile.`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#8c51d8"; return style},
+            unlocked() {return player.e.unlocked},
+        },
         41: {
             name: "Extrusion",
             done() {return player.s.dimensionUpgrades[3].gte(3)},
@@ -101,6 +129,13 @@ addLayer("ach", {
             tooltip() {return `Reach ${format(3e19)} oscillations per second.`},
             style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#2ec766"; return style},
             unlocked() {return player.t.unlocked},
+        },
+        44: {
+            name: "???",
+            done() {return false},
+            tooltip() {return `???`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#2ec766"; return style},
+            unlocked() {return player.e.unlocked},
         },
         51: {
             name: "Pandora's Box",
@@ -123,6 +158,13 @@ addLayer("ach", {
             style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#e56b00"; return style},
             unlocked() {return player.t.unlocked},
         },
+        54: {
+            name: "Thinking out of the box",
+            done() {return hasMilestone("b", 5)},
+            tooltip() {return `Get the 6th boxes milestone.`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#e56b00"; return style},
+            unlocked() {return player.e.unlocked},
+        },
         61: {
             name: "Gamblecore",
             done() {return player.t.streak >= 5},
@@ -144,6 +186,13 @@ addLayer("ach", {
             style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#9cd3b0"; return style},
             unlocked() {return player.t.unlocked},
         },
+        64: {
+            name: "???",
+            done() {return false},
+            tooltip() {return `???`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#9cd3b0"; return style},
+            unlocked() {return player.e.unlocked},
+        },
         71: {
             name: "Swooned",
             done() {return player.k.inBattle && layers.k.knightStats("attack").sub(player.k.battleStats.enemyDefense).max(0).gte(player.k.battleStats.enemyMaxHealth)},
@@ -164,6 +213,48 @@ addLayer("ach", {
             tooltip() {return `Reach the Edge of the World.`},
             style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#2e3fff"; return style},
             unlocked() {return player.k.unlocked},
+        },
+        74: {
+            name: "???",
+            done() {return false},
+            tooltip() {return `???`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#2e3fff"; return style},
+            unlocked() {return player.e.unlocked},
+        },
+        81: {
+            name: "Treasure trove",
+            done() {
+                for (const i of layers.e.artifactGrid()) {
+                    if (player.e.grid[i] == 0) {
+                        return false
+                    }
+                }
+                return true
+            },
+            tooltip() {return `Fill your inventory with artifacts.`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#ff4848"; return style},
+            unlocked() {return player.e.unlocked},
+        },
+        82: {
+            name: "The lost ages",
+            done() {return player.e.equippedArtifacts.sculpture.rarity >= 100 || player.e.equippedArtifacts.pillar.rarity >= 100},
+            tooltip() {return `Equip a Perfect rarity artifact.`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#ff4848"; return style},
+            unlocked() {return player.e.unlocked},
+        },
+        83: {
+            name: "A library in flames",
+            done() {return player.e.remnants.gte(1e6)},
+            tooltip() {return `Reach ${format(1e6)} remnants.`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#ff4848"; return style},
+            unlocked() {return player.e.unlocked},
+        },
+        84: {
+            name: "???",
+            done() {return false},
+            tooltip() {return `???`},
+            style() {const style = {}; if (hasAchievement(this.layer,this.id)) style["background-color"] = "#ff4848"; return style},
+            unlocked() {return player.e.unlocked},
         },
     },
 })
@@ -318,13 +409,33 @@ addLayer("help", {
             content: [
                 ["display-text", () => `I went on a walk one day with no particular destination in mind. During my stroll, I noticed something peculiar below me. Something was moving on the ground, without my influence! I crouched, gazing downward, to take a closer look.<br><br>
                 An insect lied before me. It was a tiny beetle, going about its day like any other creature. I watched this insect for hours, because I had nothing else to do. Sometimes it would munch on a plant, like a blade of grass or a fallen leaf. At other times, it would inch for long distances, trying to find a place to house itself.<br><br>
-                One day, it was raining heavily in the forest, and the dirt got all muddy. I eventually lost track of the beetle, and I assumed that it got washed away. When the rain cleared to make way for yet another average day, the beetle was indeed nowhere to be found.<br><br.
+                One day, it was raining heavily in the forest, and the dirt got all muddy. I eventually lost track of the beetle, and I assumed that it got washed away. When the rain cleared to make way for yet another average day, the beetle was indeed nowhere to be found.<br><br>
                 I hope wherever the beetle is, it lived through that storm. However, by now, that beetle is probably dead.<br><br>
                 Looking back, I still miss watching that beetle's journey. It seemed free to do whatever it wanted in a vast, expansive world, far bigger than it could ever imagine. But considering the beetle's situation further, I realized it is much harder for the beetle to climb the tallest trees and hike the highest hills.<br><br>
                 When we think about our places in the universe, we sometimes make ourselves out to be so tiny and insignificant. The planets, the binary star systems, and the galaxies all outrank us in their immense sizes and lifespans. However, we are also viewed as giants by ants, grains of rice, and the sextillions of water molecules in a single drop of water.<br><br>
                 So that's what I want people to recognize. I want people to know that the scale of everything is relative to everything else, and therefore, everything is connected to each other. And this doesn't just apply to the physical realm.<br><br>
                 Before I ended up in this barren, bewildering world, I consistently thought about whether my problems were too tiny to be significant. There were so many people who had it worse than me. I could eat food reliably, sleep up to 8 hours a night, and receive a good education.<br><br>
                 However, the truth is much more complicated. No matter how small or large your problems are, if they affect you, they're probably worth noticing. Especially for me right now. Up to this point, I never got anywhere by not caring.`],
+            ],
+        },
+        "Essence": {
+            unlocked() {return player.e.unlocked},
+            buttonStyle: {
+                "border-color": "#ff4848",
+            },
+            content: [
+                ["display-text", () => `I was sitting at the beach when I noticed something sticking out from the sand. Was it a relic? A treasure? A key pointing me toward what's next for my journey?<br><br>
+                There was only one way to find out. Having no tool in sight, I dug my hands through the pale sand and shoveled the tiny rocks away. What I found was a small, clearly aged map of the environment I was in. It was frayed at the edges and had become yellowed.<br><br>
+                I skimmed over the map. There were drawings. I noticed the forest, the beach, and the ocean. I also saw something at the corner of the map: a question mark, past the ocean.<br><br>
+                Is this where I was meant to go? To travel to the other side of the sea? Seeing no other option, I went to the forest to gather materials.<br><br>
+                To be honest, I had no previous survival experience, and hadn't needed it until now. Learning how to use the environment around me was arduous, but I had nothing else to do.<br><br>
+                Slowly, I assembled rocks. I cut chunks of wood. I figured out how to create tools. I received many cuts and splinters along the way. Eventually, I was finally able to create a design for a boat.<br><br>
+                When I placed it in the water, it sunk instantly. I tried again. The second boat floated at first, but the moment that I sat in it, the boat sunk.<br><br>
+                The third boat failed, too. It floated for a bit while I was in it, but then it sunk. The fourth boat as well. It was the sixth boat that I designed that finally worked. I even had a long, wooden oar so that I could paddle to my destination.<br><br>
+                During my journey across the water, I thought back on my journey so far. Was I the same person that was trapped in the ocean previously? Perhaps I wasn't. That version of myself didn't know how to build a boat, nor how to swim in that heavy water.<br><br>
+                If that was true, then where's the cutoff between the person I am and the person I am not? Maybe it's a continuum. So, the nature of the self is subjective?<br><br>
+                All of this was hurting my brain. Perhaps the essence of myself had always remained. The same general patterns of thought lingered. It's the nuances of the mind that have changed.<br><br>
+                Despite the physical strain, it wasn't long until I reached the other side.`],
             ],
         },
     },

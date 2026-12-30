@@ -31,6 +31,8 @@ addLayer("f", {
         mult = mult.mul(buyableEffect("f", 23))
         mult = mult.mul(layers.f.singularityEffect())
         mult = mult.mul(layers.c.chipsEffect())
+        const pillar = player.e.equippedArtifacts.pillar
+        if (Artifact.hasEffect(pillar, 7)) mult = mult.mul(Artifact.getEffect(pillar, 8))
         return mult
     },
     gainExp() {

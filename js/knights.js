@@ -41,6 +41,8 @@ addLayer("k", {
         mult = mult.mul(layers.k.excaliburEffect())
         mult = mult.mul(layers.b.cuboidEffect(5))
         if (player.k.zone >= 60) mult = mult.mul(0.1)
+        const pillar = player.e.equippedArtifacts.pillar
+        if (Artifact.hasEffect(pillar, 7)) mult = mult.mul(Artifact.getEffect(pillar, 13))
         return mult
     },
     gainExp() {
@@ -56,7 +58,8 @@ addLayer("k", {
         gen = gen.mul(buyableEffect("k",32))
         gen = gen.mul(layers.k.excaliburEffect())
         gen = gen.mul(layers.b.cuboidEffect(5))
-        if (player.k.zone >= 60) mult = mult.mul(0.1)
+        if (player.k.zone >= 60) gen = gen.mul(0.1)
+        gen = gen.mul(layers.e.essenceEffect())
         return gen
     }, 
     knightsEffect() {
@@ -104,12 +107,53 @@ addLayer("k", {
         return player.k.excaliburBonus.pow(0.1)
     },
     automate() {
-        if (player.k.autoFight && hasMilestone("k",3) && !player.k.inBattle) {
+        let a = new Decimal(0)
+        let b = new Decimal(0)
+        let c = new Decimal(0)
+        if (player.k.autoFight && hasMilestone("k", 3) && !player.k.inBattle) {
             let part = player.k.points.mul(0.5).floor()
             player.k.points = player.k.points.sub(part)
             player.k.activeKnights = player.k.activeKnights.add(part)
             player.k.battleStats.health = layers.k.knightStats("maxHealth")
             layers.k.newBattle()
+        }
+        if (player.k.autoKnightBuyables && hasMilestone("k", 6)) {
+            a = Decimal.log10(1.1)
+            b = Decimal.log10(5)
+            c = Decimal.log10(500).sub(player.k.crystals.max(1).log10())
+            setBuyableAmount("k", 12, tmp.k.buyables[12].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("k",12))
+            a = Decimal.log10(1.1)
+            b = Decimal.log10(5)
+            c = Decimal.log10(1000).sub(player.k.crystals.max(1).log10())
+            setBuyableAmount("k", 13, tmp.k.buyables[13].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("k",13))
+            a = Decimal.log10(1.15)
+            b = Decimal.log10(5)
+            c = Decimal.log10(1000).sub(player.k.crystals.max(1).log10())
+            setBuyableAmount("k", 14, tmp.k.buyables[14].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("k",14))
+
+            setBuyableAmount("k", 21, tmp.k.buyables[21].canAfford ? player.k.territory.div(10).log(2).add(1).floor() : getBuyableAmount("k",21))
+            a = Decimal.log10(1.1)
+            b = Decimal.log10(5)
+            c = Decimal.log10(50).sub(player.k.territory.max(1).log10())
+            setBuyableAmount("k", 22, tmp.k.buyables[22].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("k",22))
+            setBuyableAmount("k", 23, tmp.k.buyables[23].canAfford ? player.k.territory.div(100).log(3).add(1).floor() : getBuyableAmount("k",23))
+            a = Decimal.log10(1.15)
+            b = Decimal.log10(4)
+            c = Decimal.log10(100).sub(player.k.territory.max(1).log10())
+            setBuyableAmount("k", 24, tmp.k.buyables[24].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("k",24))
+
+            a = Decimal.log10(1.25)
+            b = Decimal.log10(100)
+            c = Decimal.log10(1e8).sub(player.k.crystals.max(1).log10())
+            setBuyableAmount("k", 32, tmp.k.buyables[32].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("k",32))
+            a = Decimal.log10(1.25)
+            b = Decimal.log10(1000)
+            c = Decimal.log10(1e9).sub(player.k.crystals.max(1).log10())
+            setBuyableAmount("k", 33, tmp.k.buyables[33].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("k",33))
+            a = Decimal.log10(1.25)
+            b = Decimal.log10(1000)
+            c = Decimal.log10(1e10).sub(player.k.crystals.max(1).log10())
+            setBuyableAmount("k", 34, tmp.k.buyables[34].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("k",34))
         }
     },
     update(diff) {
@@ -118,7 +162,7 @@ addLayer("k", {
             if (player.k.points.lt(layers.k.knightsCap()) || hasMilestone("k",1)) player.k.points = player.k.points.add(layers.k.generation().mul(diff))
             else player.k.points = layers.k.knightsCap()
             if (!player.k.excalCharging) player.k.crystals = player.k.crystals.add(layers.k.crystalGen().mul(diff))
-            player.k.excaliburBonus = player.k.excaliburBonus.pow(Decimal.pow(0.9, diff))
+            if (!hasMilestone("k", 5)) player.k.excaliburBonus = player.k.excaliburBonus.pow(Decimal.pow(0.9, diff))
 
             // charging excalibur
             if (player.k.excalCharging && player.k.excalProgress < 1) {
@@ -367,6 +411,21 @@ addLayer("k", {
             effectDescription: "Reach the Edge of the World.",
             done() { return player.k.zone >= 60 },
             unlocked() { return hasMilestone("k",4) },
+        },
+        5: {
+            requirementDescription() {return `Reach Zone 70`},
+            effectDescription: "The Excalibur multiplier no longer decays.",
+            done() { return player.k.zone >= 70 },
+            unlocked() { return player.e.unlocked },
+        },
+        6: {
+            requirementDescription() {return `Reach Zone 90`},
+            effectDescription: "Autobuy crystal and territory buyables without consuming crystals and territory.",
+            done() { return player.k.zone >= 90 },
+            unlocked() { return hasMilestone("k", 5) },
+            toggles: [
+                ["k","autoKnightBuyables"],
+            ],
         },
     },
     clickables: {

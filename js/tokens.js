@@ -34,6 +34,8 @@ addLayer("t", {
         mult = mult.mul(layers.t.streakMult())
         mult = mult.mul(buyableEffect("m",13))
         mult = mult.mul(player.t.diceMult)
+        const pillar = player.e.equippedArtifacts.pillar
+        if (Artifact.hasEffect(pillar, 7)) mult = mult.mul(Artifact.getEffect(pillar, 12))
         return mult
     },
     gainExp() {
@@ -217,6 +219,21 @@ addLayer("t", {
             b = Decimal.log10(50)
             c = Decimal.log10(1e21).sub(player.t.points.max(1).log10())
             setBuyableAmount("t", 23, tmp.t.buyables[23].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("t",23))
+
+            if (hasMilestone("t", 5)) {
+                a = Decimal.log10(2)
+                b = new Decimal(40)
+                c = new Decimal(300).sub(player.t.points.max(1).log10())
+                setBuyableAmount("t", 31, tmp.t.buyables[31].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("t",31))
+                a = Decimal.log10(3)
+                b = new Decimal(60)
+                c = new Decimal(370).sub(player.t.points.max(1).log10())
+                setBuyableAmount("t", 32, tmp.t.buyables[32].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("t",32))
+                a = Decimal.log10(2)
+                b = new Decimal(20)
+                c = new Decimal(390).sub(player.t.points.max(1).log10())
+                setBuyableAmount("t", 33, tmp.t.buyables[33].canAfford ? b.mul(-1).add(Decimal.pow(b,2).sub(Decimal.mul(4,a.mul(c))).max(0).sqrt()).div(a.mul(2)).add(1).floor() : getBuyableAmount("t",33))
+            }
         }
     },
     update(diff) {
@@ -224,6 +241,7 @@ addLayer("t", {
         if (player[this.layer].unlocked) {
             if (player.t.rollCooldown[0] > 0) player.t.rollCooldown[0] -= diff
             if (player.t.rollCooldown[1] > 0) player.t.rollCooldown[1] -= diff
+            if (hasMilestone("t", 6)) player.t.blackjackMult = player.t.blackjackMult.add(Decimal.pow(Decimal.mul(3, buyableEffect("t",31)), buyableEffect("t",32)).pow(2).mul(diff))
         }
     },
 
@@ -357,9 +375,8 @@ addLayer("t", {
         33: {
             title: "<h3>Final Round</h3>",
             cost(x) { return new Decimal("1e390").mul(Decimal.pow(1e20, x)).mul(Decimal.pow(2, x.pow(2))) },
-            display() { return `<span style="font-size:12px;">Multiply max health and ATK per knight and streak gained per roll by 12.<br>Times Bought: ${formatWhole(getBuyableAmount(this.layer, this.id))}<br>Cost: ${format(this.cost())} tokens<br>Effect: ${format(this.effect())}x streak gain</span>` },
+            display() { return `<span style="font-size:12px;">Multiply max health and ATK per knight and streak gained per roll by 12.<br>Times Bought: ${formatWhole(getBuyableAmount(this.layer, this.id))}<br>Cost: ${format(this.cost())} tokens<br>Effect: ${format(this.effect())}x max health and ATK & streak gain</span>` },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
-            purchaseLimit: 50,
             buy() {
                 player[this.layer].points = player[this.layer].points.sub(this.cost())
                 setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
@@ -404,6 +421,18 @@ addLayer("t", {
             effectDescription: "Unlock the blackjack minigame and 3 new buyables.",
             done() { return player.t.points.gte(1e270) },
             unlocked() { return hasMilestone("t",3) },
+        },
+        5: {
+            requirementDescription() {return `${formatWhole("1e900")} tokens`},
+            effectDescription: "3rd row token buyables are also auto-bought.",
+            done() { return player.t.points.gte("1e900") },
+            unlocked() { return player.e.unlocked },
+        },
+        6: {
+            requirementDescription() {return `${formatWhole("1e1400")} tokens`},
+            effectDescription: "Automatically gain the maximum blackjack multiplier every second.",
+            done() { return player.t.points.gte("1e1400") },
+            unlocked() { return hasMilestone("t",5) },
         },
     },
     clickables: {

@@ -30,6 +30,8 @@ addLayer("b", {
         mult = mult.mul(buyableEffect("b",11))
         mult = mult.mul(buyableEffect("b",21))
         mult = mult.mul(layers.t.tokensEffect())
+        const pillar = player.e.equippedArtifacts.pillar
+        if (Artifact.hasEffect(pillar, 7)) mult = mult.mul(Artifact.getEffect(pillar, 11))
         return mult
     },
     gainExp() {
@@ -43,50 +45,50 @@ addLayer("b", {
     cuboidGen(x) {
         switch (x) {
             case 0:
-                if (player.b.matterToggles.includes(false) && player.b.boxed[0] && player.m.points.gte("1e4000")) {
+                if ((player.b.matterToggles.includes(false) && player.b.boxed[0] && player.m.points.gte("1e4000")) || hasMilestone("b", 5)) {
                     let falseCount = 0
                     for (let i = 0; i < player.b.matterToggles.length; i++) {
-                        if (player.b.matterToggles[i] === false) falseCount++
+                        if (player.b.matterToggles[i] === false || hasMilestone("b", 5)) falseCount++
                     }
                     return Decimal.pow(Decimal.mul(10,layers.b.cuboidEffect(1)),falseCount).mul(buyableEffect("b",12)).mul(buyableEffect("b",22))
                 }
                 else return new Decimal(0)
             break
             case 1:
-                if (player.b.fluidToggles.includes(false) && player.b.boxed[1] && player.f.points.gte("1e365")) {
+                if ((player.b.fluidToggles.includes(false) && player.b.boxed[1] && player.f.points.gte("1e365")) || hasMilestone("b", 5)) {
                     let falseCount = 0
                     for (let i = 0; i < player.b.fluidToggles.length; i++) {
-                        if (player.b.fluidToggles[i] === false) falseCount++
+                        if (player.b.fluidToggles[i] === false || hasMilestone("b", 5)) falseCount++
                     }
                     return Decimal.pow(Decimal.mul(3,layers.b.cuboidEffect(2)),falseCount).mul(buyableEffect("b",12)).mul(buyableEffect("b",22))
                 }
                 else return new Decimal(0)
             break
             case 2:
-                if (player.b.chipToggles.includes(false) && player.b.boxed[2] && player.c.points.gte(1e185)) {
+                if ((player.b.chipToggles.includes(false) && player.b.boxed[2] && player.c.points.gte(1e185)) || hasMilestone("b", 5)) {
                     let falseCount = 0
                     for (let i = 0; i < player.b.chipToggles.length; i++) {
-                        if (player.b.chipToggles[i] === false) falseCount++
+                        if (player.b.chipToggles[i] === false || hasMilestone("b", 5)) falseCount++
                     }
                     return Decimal.pow(Decimal.mul(20,layers.b.cuboidEffect(3)),falseCount).mul(buyableEffect("b",12)).mul(buyableEffect("b",22))
                 }
                 else return new Decimal(0)
             break
             case 3:
-                if (player.b.stringToggles.includes(false) && player.b.boxed[3] && player.s.points.gte("1e880")) {
+                if ((player.b.stringToggles.includes(false) && player.b.boxed[3] && player.s.points.gte("1e880")) || hasMilestone("b", 5)) {
                     let falseCount = 0
                     for (let i = 0; i < player.b.stringToggles.length; i++) {
-                        if (player.b.stringToggles[i] === false) falseCount++
+                        if (player.b.stringToggles[i] === false || hasMilestone("b", 5)) falseCount++
                     }
                     return Decimal.pow(Decimal.mul(10,layers.b.cuboidEffect(4)),falseCount).mul(buyableEffect("b",12)).mul(buyableEffect("b",22))
                 }
                 else return new Decimal(0)
             break
             case 4:
-                if (player.b.boxToggles.includes(false) && player.b.boxed[4] && player.b.points.gte("1e930")) {
+                if ((player.b.boxToggles.includes(false) && player.b.boxed[4] && player.b.points.gte("1e930")) || hasMilestone("b", 5)) {
                     let falseCount = 0
                     for (let i = 0; i < player.b.boxToggles.length; i++) {
-                        if (player.b.boxToggles[i] === false) falseCount++
+                        if (player.b.boxToggles[i] === false || hasMilestone("b", 5)) falseCount++
                     }
                     return Decimal.pow(1e10,falseCount).mul(buyableEffect("b",12)).mul(buyableEffect("b",22))
                 }
@@ -102,9 +104,9 @@ addLayer("b", {
         if (x == 5) {
             let falseCount = 0
             for (let i = 0; i < player.b.boxToggles.length; i++) {
-                if (player.b.boxToggles[i] === false) falseCount++
+                if (player.b.boxToggles[i] === false || hasMilestone("b", 5)) falseCount++
             }
-            if (!(player.b.boxed[4] && player.b.points.gte("1e930"))) return new Decimal(1)
+            if (!hasMilestone("b", 5) && !(player.b.boxed[4] && player.b.points.gte("1e930"))) return new Decimal(1)
             return Decimal.pow(10,falseCount)
         }
         return new Decimal(1)
@@ -178,7 +180,8 @@ addLayer("b", {
         // matter cuboids
         "blank",
         ["clickables",[1]],
-        () => !player.b.boxed[0] ? ["display-text", `<span style="color:red">You are not eligible to gain matter cuboids.</span>`] : '',
+        () => !player.b.boxed[0] && !hasMilestone("b", 5) ? ["display-text", `<span style="color:red">You are not eligible to gain matter cuboids.</span>`] : '',
+        () => !player.b.boxed[0] && hasMilestone("b", 5) ? ["display-text", `<span style="color:#00ff00">You are always eligible to gain matter cuboids!</span>`] : '',
         () => player.b.boxed[0] && player.m.points.lt("1e4000") ? ["display-text", `<span style="color:red">You need ${format("1e4000")} matter to generate matter cuboids.</span>`] : '',
         () => player.b.boxed[0] && player.m.points.gte("1e4000") ? ["display-text", `<span style="color:#00ff00">You are generating ${format(layers.b.cuboidGen(0))} matter cuboids per second.</span>`] : '',
         ["display-text", () => `You have <h2 style="color: #ff56f7; text-shadow: 0px 0px 10px #ff56f7">${format(player.b.cuboids[0])}</h2> matter cuboids, generating <h2 style="color: #ff56f7; text-shadow: 0px 0px 10px #ff56f7">${format(layers.b.generation())}</h2> boxes per second.`],
@@ -188,7 +191,8 @@ addLayer("b", {
         // fluid cuboids
         () => hasMilestone("b",0) ? "blank" : '',
         () => hasMilestone("b",0) ? ["clickables",[4]] : '',
-        () => hasMilestone("b",0) && !player.b.boxed[1] ? ["display-text", `<span style="color:red">You are not eligible to gain fluid cuboids.</span>`] : '',
+        () => hasMilestone("b",0) && !player.b.boxed[1] && !hasMilestone("b", 5) ? ["display-text", `<span style="color:red">You are not eligible to gain fluid cuboids.</span>`] : '',
+        () => hasMilestone("b",0) && !player.b.boxed[1] && hasMilestone("b", 5) ? ["display-text", `<span style="color:#00ff00">You are always eligible to gain fluid cuboids!</span>`] : '',
         () => hasMilestone("b",0) && player.b.boxed[1] && player.f.points.lt("1e365") ? ["display-text", `<span style="color:red">You need ${format("1e365")} fluid to generate fluid cuboids.</span>`] : '',
         () => hasMilestone("b",0) && player.b.boxed[1] && player.f.points.gte("1e365") ? ["display-text", `<span style="color:#00ff00">You are generating ${format(layers.b.cuboidGen(1))} fluid cuboids per second.</span>`] : '',
         () => hasMilestone("b",0) ? ["display-text", `You have <h2 style="color: #6cc9fe; text-shadow: 0px 0px 10px #6cc9fe">${format(player.b.cuboids[1])}</h2> fluid cuboids, boosting the multiplier per matter effect disabled by <h2 style="color: #6cc9fe; text-shadow: 0px 0px 10px #6cc9fe">${format(layers.b.cuboidEffect(1))}</h2>x.`] : '',
@@ -198,7 +202,8 @@ addLayer("b", {
         // chip cuboids
         () => hasMilestone("b",1) ? "blank" : '',
         () => hasMilestone("b",1) ? ["clickables",[7]] : '',
-        () => hasMilestone("b",1) && !player.b.boxed[2] ? ["display-text", `<span style="color:red">You are not eligible to gain chip cuboids.</span>`] : '',
+        () => hasMilestone("b",1) && !player.b.boxed[2] && !hasMilestone("b", 5) ? ["display-text", `<span style="color:red">You are not eligible to gain chip cuboids.</span>`] : '',
+        () => hasMilestone("b",1) && !player.b.boxed[2] && hasMilestone("b", 5) ? ["display-text", `<span style="color:#00ff00">You are always eligible to gain chip cuboids!</span>`] : '',
         () => hasMilestone("b",1) && player.b.boxed[2] && player.c.points.lt(1e185) ? ["display-text", `<span style="color:red">You need ${format(1e185)} chips to generate chip cuboids.</span>`] : '',
         () => hasMilestone("b",1) && player.b.boxed[2] && player.c.points.gte(1e185) ? ["display-text", `<span style="color:#00ff00">You are generating ${format(layers.b.cuboidGen(2))} chip cuboids per second.</span>`] : '',
         () => hasMilestone("b",1) ? ["display-text", `You have <h2 style="color: #8c51d8; text-shadow: 0px 0px 10px #8c51d8">${format(player.b.cuboids[2])}</h2> chip cuboids, boosting the multiplier per fluid effect disabled by <h2 style="color: #8c51d8; text-shadow: 0px 0px 10px #8c51d8">${format(layers.b.cuboidEffect(2))}</h2>x.`] : '',
@@ -208,7 +213,8 @@ addLayer("b", {
         // string cuboids
         () => hasMilestone("b",2) ? "blank" : '',
         () => hasMilestone("b",2) ? ["clickables",[9]] : '',
-        () => hasMilestone("b",2) && !player.b.boxed[3] ? ["display-text", `<span style="color:red">You are not eligible to gain string cuboids.</span>`] : '',
+        () => hasMilestone("b",2) && !player.b.boxed[3] && !hasMilestone("b", 5) ? ["display-text", `<span style="color:red">You are not eligible to gain string cuboids.</span>`] : '',
+        () => hasMilestone("b",2) && !player.b.boxed[3] && hasMilestone("b", 5) ? ["display-text", `<span style="color:#00ff00">You are always eligible to gain string cuboids!</span>`] : '',
         () => hasMilestone("b",2) && player.b.boxed[3] && player.s.points.lt("1e880") ? ["display-text", `<span style="color:red">You need ${format("1e880")} strings to generate string cuboids.</span>`] : '',
         () => hasMilestone("b",2) && player.b.boxed[3] && player.s.points.gte("1e880") ? ["display-text", `<span style="color:#00ff00">You are generating ${format(layers.b.cuboidGen(3))} string cuboids per second.</span>`] : '',
         () => hasMilestone("b",2) ? ["display-text", `You have <h2 style="color: #2ec766; text-shadow: 0px 0px 10px #2ec766">${format(player.b.cuboids[3])}</h2> string cuboids, boosting the multiplier per chip effect disabled by <h2 style="color: #2ec766; text-shadow: 0px 0px 10px #2ec766">${format(layers.b.cuboidEffect(3))}</h2>x.`] : '',
@@ -218,7 +224,8 @@ addLayer("b", {
         // box cuboids
         () => hasMilestone("b",4) ? "blank" : '',
         () => hasMilestone("b",4) ? ["clickables",[12]] : '',
-        () => hasMilestone("b",4) && !player.b.boxed[4] ? ["display-text", `<span style="color:red">You are not eligible to gain box cuboids.</span>`] : '',
+        () => hasMilestone("b",4) && !player.b.boxed[4] && !hasMilestone("b", 5) ? ["display-text", `<span style="color:red">You are not eligible to gain box cuboids.</span>`] : '',
+        () => hasMilestone("b",4) && !player.b.boxed[4] && hasMilestone("b", 5) ? ["display-text", `<span style="color:#00ff00">You are always eligible to gain box cuboids!</span>`] : '',
         () => hasMilestone("b",4) && player.b.boxed[4] && player.b.points.lt("1e930") ? ["display-text", `<span style="color:red">You need ${format("1e930")} boxes to generate box cuboids.</span>`] : '',
         () => hasMilestone("b",4) && player.b.boxed[4] && player.b.points.gte("1e930") ? ["display-text", `<span style="color:#00ff00">You are generating ${format(layers.b.cuboidGen(4))} box cuboids per second.</span>`] : '',
         () => hasMilestone("b",4) ? ["display-text", `You have <h2 style="color: #e56b00; text-shadow: 0px 0px 10px #e56b00">${format(player.b.cuboids[4])}</h2> box cuboids, boosting the multiplier per string effect disabled by <h2 style="color: #e56b00; text-shadow: 0px 0px 10px #e56b00">${format(layers.b.cuboidEffect(4))}</h2>x.`] : '',
@@ -330,6 +337,12 @@ addLayer("b", {
             effectDescription: "Unlock box cuboids.",
             done() { return player.b.points.gte("1e1000") },
             unlocked() { return player.k.unlocked },
+        },
+        5: {
+            requirementDescription() {return `${format("1e1000")} box cuboids`},
+            effectDescription: "All toggles act as if they're disabled.",
+            done() { return player.b.cuboids[4].gte("1e1000") },
+            unlocked() { return player.e.unlocked },
         },
     },
     clickables: {

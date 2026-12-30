@@ -26,6 +26,8 @@ addLayer("s", {
         mult = new Decimal(1)
         mult = mult.mul(layers.s.stringTypeEffect(1))
         if (hasMilestone("b",3)) mult = mult.mul(layers.b.boxesEffect(7))
+            const pillar = player.e.equippedArtifacts.pillar
+        if (Artifact.hasEffect(pillar, 7)) mult = mult.mul(Artifact.getEffect(pillar, 10))
         return mult
     },
     gainExp() {

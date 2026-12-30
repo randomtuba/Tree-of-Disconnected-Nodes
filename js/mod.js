@@ -2,7 +2,7 @@ let modInfo = {
 	name: "Tree of Disconnected Nodes",
 	author: "randomtuba",
 	pointsName: "",
-	modFiles: ["tree.js", "side-layers.js", "matter.js", "fluid.js", "chips.js", "strings.js", "boxes.js", "tokens.js", "knights.js"],
+	modFiles: ["tree.js", "side-layers.js", "matter.js", "fluid.js", "chips.js", "strings.js", "boxes.js", "tokens.js", "knights.js", "essence.js"],
 
 	discordName: "tuba's new place",
 	discordLink: "https://discord.gg/HhcavwM5rm",
@@ -12,12 +12,18 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "Act 1 Part 7",
-	name: "Knights",
+	num: "Act 1 Part 8",
+	name: "Essence",
 }
 
 let changelog = `<h1>Changelog</h1><br>
 	<span style="font-size:11px;">If this game gets abandoned, don't forget me ok?</span><br><br>
+	<h3>Act 1 Part 8: Essence (12/29/2026)</h3><br>
+	<b>Endgame: 1.00e115 essence</b><br>
+		- Added the Essence node.<br>
+		- Added 7 achievements.<br>
+		- Added new milestones.<br>
+		- Added new content to transistors.<br><br>
 	<h3>Act 1 Part 7: Knights (11/1/2026)</h3><br>
 	<b>Endgame: Reach Zone 62</b><br>
 		- Added the Knights node.<br>
@@ -96,6 +102,7 @@ function getPointGen() {
 	gain = gain.mul(player.b.cuboids[3].pow(10).add(1))
 	gain = gain.mul(player.t.diceMult.pow(100))
 	gain = gain.mul(Decimal.pow("1e1000", player.k.zone))
+	gain = gain.mul(player.e.remnants.pow(50000).add(1))
 	return gain
 }
 
@@ -105,12 +112,12 @@ function addedPlayerData() { return {
 
 // Display extra things at the top of the page
 var displayThings = [
-	() => `Current Endgame: Reach Zone 62`,
+	() => `Current Endgame: ${format(1e115)} essence`,
 ]
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.k.zone >= 62
+	return player.e.points.gte(1e115)
 }
 
 
@@ -127,7 +134,8 @@ function backgroundStyle() {
 	else if (!player.b.unlocked) ret["background-color"] = "#05140b"
 	else if (!player.t.unlocked) ret["background-color"] = "#1d0d00"
 	else if (!player.k.unlocked) ret["background-color"] = "#181f1b"
-	else ret["background-color"] = "#060924"
+	else if (!player.e.unlocked) ret["background-color"] = "#060924"
+	else ret["background-color"] = "#210808"
 
   	return ret
 }
