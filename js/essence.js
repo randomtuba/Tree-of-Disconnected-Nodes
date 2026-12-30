@@ -53,7 +53,7 @@ addLayer("e", {
         
     },
     update(diff) {
-        if (!player[this.layer].unlocked && player.k.points.gte(1e66)) player[this.layer].unlocked = true
+        if (!player[this.layer].unlocked && player.k.zone >= 62) player[this.layer].unlocked = true
         if (player[this.layer].unlocked) {
             player[this.layer].points = player[this.layer].points.add(this.generation().mul(diff))
             if (player.e.timer > 0) player.e.timer -= diff
