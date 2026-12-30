@@ -4,7 +4,7 @@ addLayer("e", {
     symbol: "E",
     position: 2, // horizontal position
     startData() { return {
-        unlocked: true,
+        unlocked: false,
 		points: new Decimal(0),
         timer: 30,
         equippedArtifacts: {sculpture: {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)}, pillar: {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)}},
