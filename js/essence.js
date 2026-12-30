@@ -294,18 +294,18 @@ addLayer("e", {
         },
         21: {
             display() {
-                const data = player.e.equippedArtifacts[player.e.selected]
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
                 return `Upgrade Effect 1<br>${formatWhole(Artifact.getUpgradeCost(data.rarity, data.upgrades[0], data.type))} remnants`
             },
             onClick() {
-                const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[0], data.type)
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
+                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[0], data.type)
                 player.e.equippedArtifacts[player.e.selected].remnants = new Decimal(player.e.equippedArtifacts[player.e.selected].remnants).add(cost)
                 player.e.equippedArtifacts[player.e.selected].upgrades[0]++
             },
             canClick() {
-                const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[0], data.type)
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
+                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[0], data.type)
                 return player.e.remnants.sub(data.remnants).gte(cost)
             },
             style() {
@@ -315,18 +315,18 @@ addLayer("e", {
         },
         22: {
             display() {
-                const data = player.e.equippedArtifacts[player.e.selected]
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
                 return `Upgrade Effect 2<br>${formatWhole(Artifact.getUpgradeCost(data.rarity, data.upgrades[1], data.type))} remnants`
             },
             onClick() {
-                const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[1], data.type)
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
+                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[1], data.type)
                 player.e.equippedArtifacts[player.e.selected].remnants = new Decimal(player.e.equippedArtifacts[player.e.selected].remnants).add(cost)
                 player.e.equippedArtifacts[player.e.selected].upgrades[1]++
             },
             canClick() {
-                const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[1], data.type)
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
+                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[1], data.type)
                 return player.e.remnants.sub(data.remnants).gte(cost)
             },
             style() {
@@ -336,18 +336,18 @@ addLayer("e", {
         },
         23: {
             display() {
-                const data = player.e.equippedArtifacts[player.e.selected]
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
                 return `Upgrade Effect 3<br>${formatWhole(Artifact.getUpgradeCost(data.rarity, data.upgrades[2], data.type))} remnants`
             },
             onClick() {
-                const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[2], data.type)
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
+                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[2], data.type)
                 player.e.equippedArtifacts[player.e.selected].remnants = new Decimal(player.e.equippedArtifacts[player.e.selected].remnants).add(cost)
                 player.e.equippedArtifacts[player.e.selected].upgrades[2]++
             },
             canClick() {
-                const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[2], data.type)
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
+                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[2], data.type)
                 return player.e.remnants.sub(data.remnants).gte(cost)
             },
             style() {
@@ -357,18 +357,18 @@ addLayer("e", {
         },
         24: {
             display() {
-                const data = player.e.equippedArtifacts[player.e.selected]
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
                 return `Upgrade Effect 4<br>${formatWhole(Artifact.getUpgradeCost(data.rarity, data.upgrades[3], data.type))} remnants`
             },
             onClick() {
-                const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[3], data.type)
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
+                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[3], data.type)
                 player.e.equippedArtifacts[player.e.selected].remnants = new Decimal(player.e.equippedArtifacts[player.e.selected].remnants).add(cost)
                 player.e.equippedArtifacts[player.e.selected].upgrades[3]++
             },
             canClick() {
-                const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[3], data.type)
+                const data = player.e.selected == "none" ? {type: "none", rarity: 0, effects: 0, upgrades: [0, 0, 0, 0], remnants: new Decimal(0)} : player.e.equippedArtifacts[player.e.selected]
+                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[3], data.type)
                 return player.e.remnants.sub(data.remnants).gte(cost)
             },
             style() {
