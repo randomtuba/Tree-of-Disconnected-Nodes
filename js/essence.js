@@ -375,7 +375,7 @@ addLayer("e", {
                 let style = {"max-width": "100px", "min-height": "100px"}
                 return style
             },
-            unlocked() {return player.e.equippedArtifacts[player.e.selected].rarity > 70},
+            unlocked() {return player.e.selected != "none" && player.e.equippedArtifacts[player.e.selected].rarity > 70},
         },
         25: {
             display() {return `Unequip`},
