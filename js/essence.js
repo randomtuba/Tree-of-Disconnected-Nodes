@@ -299,13 +299,13 @@ addLayer("e", {
             },
             onClick() {
                 const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[0], data.type)
+                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[0], data.type)
                 player.e.equippedArtifacts[player.e.selected].remnants = new Decimal(player.e.equippedArtifacts[player.e.selected].remnants).add(cost)
                 player.e.equippedArtifacts[player.e.selected].upgrades[0]++
             },
             canClick() {
                 const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[0], data.type)
+                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[0], data.type)
                 return player.e.remnants.sub(data.remnants).gte(cost)
             },
             style() {
@@ -320,13 +320,13 @@ addLayer("e", {
             },
             onClick() {
                 const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[1], data.type)
+                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[1], data.type)
                 player.e.equippedArtifacts[player.e.selected].remnants = new Decimal(player.e.equippedArtifacts[player.e.selected].remnants).add(cost)
                 player.e.equippedArtifacts[player.e.selected].upgrades[1]++
             },
             canClick() {
                 const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[1], data.type)
+                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[1], data.type)
                 return player.e.remnants.sub(data.remnants).gte(cost)
             },
             style() {
@@ -341,13 +341,13 @@ addLayer("e", {
             },
             onClick() {
                 const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[2], data.type)
+                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[2], data.type)
                 player.e.equippedArtifacts[player.e.selected].remnants = new Decimal(player.e.equippedArtifacts[player.e.selected].remnants).add(cost)
                 player.e.equippedArtifacts[player.e.selected].upgrades[2]++
             },
             canClick() {
                 const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[2], data.type)
+                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[2], data.type)
                 return player.e.remnants.sub(data.remnants).gte(cost)
             },
             style() {
@@ -362,13 +362,13 @@ addLayer("e", {
             },
             onClick() {
                 const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[3], data.type)
+                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[3], data.type)
                 player.e.equippedArtifacts[player.e.selected].remnants = new Decimal(player.e.equippedArtifacts[player.e.selected].remnants).add(cost)
                 player.e.equippedArtifacts[player.e.selected].upgrades[3]++
             },
             canClick() {
                 const data = player.e.equippedArtifacts[player.e.selected]
-                const cost = Artifact.getUpgradeCost(data.rarity, data.upgrades[3], data.type)
+                const cost = player.e.selected == "none" ? 0 : Artifact.getUpgradeCost(data.rarity, data.upgrades[3], data.type)
                 return player.e.remnants.sub(data.remnants).gte(cost)
             },
             style() {
