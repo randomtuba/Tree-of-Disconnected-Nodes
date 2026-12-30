@@ -101,7 +101,7 @@ function getPointGen() {
 	gain = gain.mul(player.b.cuboids[2].pow(10).add(1))
 	gain = gain.mul(player.b.cuboids[3].pow(10).add(1))
 	gain = gain.mul(player.t.diceMult.pow(100))
-	gain = gain.mul(Decimal.pow("1e1000", player.k.zone))
+	gain = gain.mul(Decimal.pow("1e1000", player.k.zone - 1))
 	gain = gain.mul(player.e.remnants.pow(50000).add(1))
 	return gain
 }

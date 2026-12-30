@@ -205,7 +205,7 @@ addLayer("e", {
             tooltip() {
                 const data = player.e.equippedArtifacts.sculpture
                 const initialValue = ""
-                return data == null || data.effects == null ? null : Artifact.displayEffects(data).reduce((acc, cur) => acc + cur + "<br>", initialValue) + `<span style="font-size:10px">Recycle Value: ${formatWhole(Artifact.getRemnants(data.rarity))} remnants</span>`
+                return data.type == "none" ? "" : Artifact.displayEffects(data).reduce((acc, cur) => acc + cur + "<br>", initialValue) + `<span style="font-size:10px">Recycle Value: ${formatWhole(Artifact.getRemnants(data.rarity))} remnants</span>`
             },
         },
         12: {
@@ -241,7 +241,7 @@ addLayer("e", {
             tooltip() {
                 const data = player.e.equippedArtifacts.pillar
                 const initialValue = ""
-                return data == null || data.effects == null ? "" : Artifact.displayEffects(data).reduce((acc, cur) => acc + cur + "<br>", initialValue) + `<span style="font-size:10px">Recycle Value: ${formatWhole(Artifact.getRemnants(data.rarity))} remnants</span>`
+                return data.type == "none" ? "" : Artifact.displayEffects(data).reduce((acc, cur) => acc + cur + "<br>", initialValue) + `<span style="font-size:10px">Recycle Value: ${formatWhole(Artifact.getRemnants(data.rarity))} remnants</span>`
             },
         },
         13: {
@@ -442,7 +442,7 @@ addLayer("e", {
         },
         getTooltip(data) {
             const initialValue = ""
-            return data == null || data.effects == null ? null : Artifact.displayEffects(data).reduce((acc, cur) => acc + cur + "<br>", initialValue) + `<span style="font-size:10px">Recycle Value: ${formatWhole(Artifact.getRemnants(data.rarity))} remnants</span>`
+            return typeof data != "object" ? null : Artifact.displayEffects(data).reduce((acc, cur) => acc + cur + "<br>", initialValue) + `<span style="font-size:10px">Recycle Value: ${formatWhole(Artifact.getRemnants(data.rarity))} remnants</span>`
         }
     },
 })
