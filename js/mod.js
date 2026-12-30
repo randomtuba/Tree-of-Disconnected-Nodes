@@ -135,7 +135,8 @@ function backgroundStyle() {
 	else if (!player.t.unlocked) ret["background-color"] = "#1d0d00"
 	else if (!player.k.unlocked) ret["background-color"] = "#181f1b"
 	else if (!player.e.unlocked) ret["background-color"] = "#060924"
-	else ret["background-color"] = "#210808"
+	else if (!player.j.unlocked) ret["background-color"] = "#210808"
+	else ret["background-color"] = "#161600"
 
   	return ret
 }

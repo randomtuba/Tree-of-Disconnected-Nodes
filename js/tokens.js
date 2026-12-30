@@ -35,7 +35,7 @@ addLayer("t", {
         mult = mult.mul(buyableEffect("m",13))
         mult = mult.mul(player.t.diceMult)
         const pillar = player.e.equippedArtifacts.pillar
-        if (Artifact.hasEffect(pillar, 7)) mult = mult.mul(Artifact.getEffect(pillar, 12))
+        if (Artifact.hasEffect(pillar, 12)) mult = mult.mul(Artifact.getEffect(pillar, 12))
         return mult
     },
     gainExp() {

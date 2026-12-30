@@ -42,7 +42,7 @@ addLayer("k", {
         mult = mult.mul(layers.b.cuboidEffect(5))
         if (player.k.zone >= 60) mult = mult.mul(0.1)
         const pillar = player.e.equippedArtifacts.pillar
-        if (Artifact.hasEffect(pillar, 7)) mult = mult.mul(Artifact.getEffect(pillar, 13))
+        if (Artifact.hasEffect(pillar, 13)) mult = mult.mul(Artifact.getEffect(pillar, 13))
         return mult
     },
     gainExp() {
